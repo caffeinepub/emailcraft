@@ -1,0 +1,42 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {name: text;};
+type EmailSettings = 
+ record {
+   company: text;
+   defaultPronouns: text;
+   defaultTone: text;
+   fullName: text;
+   jobTitle: text;
+   signOff: text;
+ };
+type EmailEntry = 
+ record {
+   createdAt: int;
+   emailBody: text;
+   id: nat;
+   recipientName: text;
+   subject: text;
+   tone: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearHistory: () -> ();
+  deleteEmail: (id: nat) -> ();
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getHistory: () -> (vec EmailEntry) query;
+  getSettings: () -> (opt EmailSettings) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  hasHistory: () -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  saveEmail: (subject: text, recipientName: text, tone: text, emailBody:
+   text) -> (EmailEntry);
+  saveSettings: (settings: EmailSettings) -> ();
+}

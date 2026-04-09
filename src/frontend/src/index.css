@@ -1,0 +1,332 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clean white background */
+    --background: 0.99 0 0;
+    --foreground: 0.13 0.025 255;
+
+    --card: 0.98 0.004 250;
+    --card-foreground: 0.13 0.025 255;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.13 0.025 255;
+
+    /* Deep navy primary */
+    --primary: 0.26 0.075 258;
+    --primary-foreground: 0.99 0 0;
+
+    /* Light secondary */
+    --secondary: 0.94 0.008 250;
+    --secondary-foreground: 0.26 0.075 258;
+
+    --muted: 0.95 0.006 250;
+    --muted-foreground: 0.5 0.022 255;
+
+    /* Warm amber accent */
+    --accent: 0.78 0.16 65;
+    --accent-foreground: 0.13 0.025 255;
+
+    --destructive: 0.52 0.2 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.91 0.012 250;
+    --input: 0.91 0.012 250;
+    --ring: 0.26 0.075 258;
+
+    --radius: 0.5rem;
+
+    /* Placeholder amber */
+    --placeholder-color: 0.65 0.16 55;
+
+    /* Chart */
+    --chart-1: 0.55 0.18 258;
+    --chart-2: 0.55 0.14 160;
+    --chart-3: 0.78 0.16 65;
+    --chart-4: 0.45 0.12 285;
+    --chart-5: 0.68 0.17 30;
+
+    /* Sidebar */
+    --sidebar: 0.96 0.008 250;
+    --sidebar-foreground: 0.13 0.025 255;
+    --sidebar-primary: 0.26 0.075 258;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.01 250;
+    --sidebar-accent-foreground: 0.25 0.025 255;
+    --sidebar-border: 0.89 0.01 250;
+    --sidebar-ring: 0.26 0.075 258;
+  }
+
+  .dark {
+    --background: 0.13 0.025 255;
+    --foreground: 0.96 0.008 250;
+
+    --card: 0.17 0.025 258;
+    --card-foreground: 0.96 0.008 250;
+
+    --popover: 0.15 0.022 258;
+    --popover-foreground: 0.96 0.008 250;
+
+    /* Keep primary bright in dark mode */
+    --primary: 0.65 0.13 258;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.22 0.03 255;
+    --secondary-foreground: 0.9 0.01 250;
+
+    --muted: 0.2 0.025 258;
+    --muted-foreground: 0.6 0.02 255;
+
+    --accent: 0.75 0.14 65;
+    --accent-foreground: 0.13 0.025 255;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.03 258;
+    --input: 0.25 0.03 258;
+    --ring: 0.65 0.13 258;
+
+    --placeholder-color: 0.6 0.12 55;
+
+    --sidebar: 0.15 0.022 258;
+    --sidebar-foreground: 0.96 0.008 250;
+    --sidebar-primary: 0.65 0.13 258;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.2 0.028 258;
+    --sidebar-accent-foreground: 0.9 0.01 250;
+    --sidebar-border: 0.22 0.028 258;
+    --sidebar-ring: 0.65 0.13 258;
+  }
+
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body, "Plus Jakarta Sans"), sans-serif;
+    font-feature-settings: "ss01", "ss02", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* iOS safe area bottom */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "Plus Jakarta Sans";
+  }
+
+  /* Prevent iOS zoom on input focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@layer components {
+  .placeholder-text {
+    color: oklch(var(--placeholder-color));
+    font-style: italic;
+  }
+
+  .tone-chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium border transition-all duration-150 cursor-pointer select-none;
+    @apply border-border text-muted-foreground bg-transparent;
+    min-height: 44px;
+  }
+
+  .tone-chip:hover {
+    @apply border-primary/50 text-foreground;
+  }
+
+  .tone-chip.active {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+
+  .step-indicator {
+    @apply flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold transition-all duration-200;
+  }
+
+  .step-indicator.completed {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .step-indicator.active {
+    @apply bg-primary text-primary-foreground ring-2 ring-primary/30 ring-offset-2;
+  }
+
+  .step-indicator.upcoming {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  /* Active bottom tab pill */
+  .bottom-tab-active {
+    @apply bg-primary/10 rounded-xl px-3 py-1;
+  }
+
+  /* Button hierarchy */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2.5 rounded-lg font-medium transition-all duration-150;
+    @apply hover:bg-primary/90 active:scale-95;
+    touch-action: manipulation;
+  }
+
+  .btn-secondary {
+    @apply bg-muted text-foreground px-4 py-2.5 rounded-lg font-medium transition-all duration-150;
+    @apply hover:bg-muted/80 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-primary px-3 py-2 rounded-lg font-medium transition-all duration-150;
+    @apply hover:bg-primary/5 active:bg-primary/10;
+  }
+
+  /* Card with depth */
+  .card-elevated {
+    @apply bg-card rounded-lg transition-all duration-200;
+    @apply shadow-card dark:shadow-elevated;
+    @apply border border-border;
+  }
+
+  /* Surface hierarchy */
+  .surface-base {
+    @apply bg-background;
+  }
+
+  .surface-raised {
+    @apply bg-card border border-border;
+  }
+
+  .surface-muted {
+    @apply bg-muted;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Snap horizontal scroll */
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-start {
+    scroll-snap-align: start;
+  }
+
+  /* Feature card accent helpers */
+  .feature-icon-blue {
+    background-color: oklch(var(--primary) / 0.12);
+    color: oklch(var(--primary));
+  }
+  .dark .feature-icon-blue {
+    background-color: oklch(var(--primary) / 0.18);
+  }
+  .feature-icon-amber {
+    background-color: oklch(var(--accent) / 0.12);
+    color: oklch(var(--accent));
+  }
+  .dark .feature-icon-amber {
+    background-color: oklch(var(--accent) / 0.18);
+  }
+  .feature-icon-green {
+    background-color: oklch(0.6 0.14 160 / 0.12);
+    color: oklch(0.55 0.14 160);
+  }
+  .dark .feature-icon-green {
+    background-color: oklch(0.6 0.14 160 / 0.2);
+    color: oklch(0.65 0.14 160);
+  }
+
+  /* Unsaved state colour — adapts to light/dark */
+  .text-warning {
+    color: oklch(0.58 0.18 52);
+  }
+  .dark .text-warning {
+    color: oklch(0.75 0.16 65);
+  }
+
+  /* Success indicator */
+  .text-success {
+    color: oklch(0.52 0.15 160);
+  }
+  .dark .text-success {
+    color: oklch(0.65 0.14 160);
+  }
+  .bg-success {
+    background-color: oklch(0.42 0.14 160);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
